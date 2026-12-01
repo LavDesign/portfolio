@@ -1,3 +1,5 @@
+import { cssEasing } from "./easing.js";
+
 const SCROLL_LOCK_CLASS = "overflow-hidden";
 // Set on the dialog while it was opened by tap or click and no key has been pressed since.
 const POINTER_OPEN_ATTR = "data-pointer-open";
@@ -5,8 +7,9 @@ const POINTER_OPEN_ATTR = "data-pointer-open";
 // The menu panel's two states and how it moves between them (subtle: 8px and a fade).
 const SHOWN = { opacity: 1, transform: "translateY(0px)" };
 const HIDDEN = { opacity: 0, transform: "translateY(8px)" };
-const OPEN_MOTION = { duration: 280, easing: "ease-out" };
-const CLOSE_MOTION = { duration: 220, easing: "ease-in" };
+// Easing tokens from global.css: the brand curve to open, its exit curve to close.
+const OPEN_MOTION = { duration: 280, easing: "--ease-brand" };
+const CLOSE_MOTION = { duration: 220, easing: "--ease-brand-in" };
 
 const prefersReducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -69,7 +72,7 @@ export function initMenu(doc = document) {
     const distance = Math.abs(to.opacity - from.opacity);
     stopMotion();
     motion = panel.animate([from, to], {
-      ...timing,
+      easing: cssEasing(timing.easing),
       duration: timing.duration * distance,
       fill: "forwards",
     });

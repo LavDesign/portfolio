@@ -16,10 +16,10 @@ const arrow = linkArrow(href, { back });
 </span>
 
 <style>
-  /* inline-block so translate applies; only translate animates, 180ms ease-out. */
+  /* inline-block so translate applies; only translate animates, 180ms on the brand curve. */
   .link-arrow {
     display: inline-block;
-    transition: translate 180ms ease-out;
+    transition: translate 180ms var(--ease-brand);
   }
 
   /* No nudge with reduced motion. Hover only on devices that truly hover, so a tap never leaves it shifted. */

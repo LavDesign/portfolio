@@ -194,9 +194,17 @@ const click = (el, init = {}) => {
 };
 
 describe("menu motion", () => {
+  // The easing tokens global.css defines on the root.
   beforeEach(() => {
+    const root = document.documentElement.style;
+    root.setProperty("--ease-brand", "cubic-bezier(0.16, 1, 0.3, 1)");
+    root.setProperty("--ease-brand-in", "cubic-bezier(0.7, 0, 0.84, 0)");
     mockAnimations();
     document.getElementById("rail").click();
+  });
+
+  afterEach(() => {
+    document.documentElement.removeAttribute("style");
   });
 
   it("fades the panel in when it opens", () => {
@@ -204,7 +212,15 @@ describe("menu motion", () => {
     expect(opening.keyframes.map((frame) => frame.opacity)).toEqual([0, 1]);
     expect(opening.options).toMatchObject({
       duration: 280,
-      easing: "ease-out",
+      easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+    });
+  });
+
+  it("fades the panel out on the brand exit curve when it closes", () => {
+    document.querySelector("[data-menu-close]").click();
+    expect(animations.at(-1).options).toMatchObject({
+      duration: 220,
+      easing: "cubic-bezier(0.7, 0, 0.84, 0)",
     });
   });
 

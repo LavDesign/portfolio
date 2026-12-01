@@ -50,13 +50,13 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
       <button
         type="button"
         aria-label="Close menu"
-        class="group/close -mr-2 hidden min-h-11 items-center gap-3 px-2 font-mono text-sm tracking-[0.12em] transition-[color] duration-200 ease-out hover:text-brand focus-visible:text-brand lg:inline-flex"
+        class="group/close -mr-2 hidden min-h-11 items-center gap-3 px-2 font-mono text-sm tracking-[0.12em] transition-[color] duration-200 ease-brand hover:text-brand focus-visible:text-brand lg:inline-flex"
         data-menu-close
       >
         CLOSE
         <span aria-hidden="true" class="relative size-6 shrink-0">
-          <span class="absolute top-1/2 left-1/2 h-0.5 w-6 -translate-1/2 bg-ink transition-[background-color] duration-200 ease-out group-hover/close:bg-brand group-focus-visible/close:bg-brand rotate-45"></span>
-          <span class="absolute top-1/2 left-1/2 h-0.5 w-6 -translate-1/2 bg-ink transition-[background-color] duration-200 ease-out group-hover/close:bg-brand group-focus-visible/close:bg-brand -rotate-45"></span>
+          <span class="absolute top-1/2 left-1/2 h-0.5 w-6 -translate-1/2 bg-ink transition-[background-color] duration-200 ease-brand group-hover/close:bg-brand group-focus-visible/close:bg-brand rotate-45"></span>
+          <span class="absolute top-1/2 left-1/2 h-0.5 w-6 -translate-1/2 bg-ink transition-[background-color] duration-200 ease-brand group-hover/close:bg-brand group-focus-visible/close:bg-brand -rotate-45"></span>
         </span>
       </button>
     </div>
@@ -81,7 +81,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
                 data-menu-link
                 aria-current={isCurrent ? "page" : undefined}
                 class:list={[
-                  "inline-flex items-start gap-3 transition-[color] duration-200 ease-out md:gap-5",
+                  "inline-flex items-start gap-3 transition-[color] duration-200 ease-brand md:gap-5",
                   isCurrent
                     ? "text-ink"
                     : "text-line-strong hover:text-ink focus-visible:text-ink",
@@ -125,7 +125,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
   @media (prefers-reduced-motion: no-preference) {
     dialog[open] .menu-item {
-      animation: menu-item-in 300ms ease-out both;
+      animation: menu-item-in 300ms var(--ease-brand) both;
       /* Starts just after the panel begins to fade in (menu.js). */
       animation-delay: calc(80ms + var(--i) * 50ms);
     }

@@ -23,17 +23,18 @@ const { state = "menu" } = Astro.props;
     transition-property: background-color, transform, opacity;
   }
 
-  /* Back to the menu icon: lines enter (250ms ease-out), then colors swap back (150ms). */
+  /* Back to the menu icon: lines enter (250ms, brand curve), then colors swap back (150ms). */
   [data-state="menu"] [data-line] {
     transition-duration: 150ms, 250ms, 250ms;
-    transition-timing-function: ease-out;
+    transition-timing-function: var(--ease-brand);
     transition-delay: 250ms, 0ms, 0ms;
   }
 
-  /* To the close icon: colors swap (150ms ease-out), then the outer lines leave (250ms ease-in). */
+  /* To the close icon: colors swap (150ms, brand curve), then the outer lines leave (250ms, brand exit curve). */
   [data-state="close"] [data-line] {
     transition-duration: 150ms, 250ms, 250ms;
-    transition-timing-function: ease-out, ease-in, ease-in;
+    transition-timing-function:
+      var(--ease-brand), var(--ease-brand-in), var(--ease-brand-in);
     transition-delay: 0ms, 150ms, 150ms;
   }
 
