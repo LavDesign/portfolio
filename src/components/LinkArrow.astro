@@ -1,10 +1,50 @@
 ---
-import { linkArrow } from "../scripts/link-arrow.js";
+import { arrowDirection, linkArrow } from "../scripts/link-arrow.js";
 
 // The only place text-link arrows come from (see link-arrow.js). Hidden from screen readers.
+// On hover and focus-visible of its link, the arrow nudges 4px its own way; the text stays put.
 const { href, back = false, class: className } = Astro.props;
+const arrow = linkArrow(href, { back });
 ---
 
-<span aria-hidden="true" class={className}>
-  {linkArrow(href, { back })}
+<span
+  aria-hidden="true"
+  class:list={["link-arrow", className]}
+  data-direction={arrowDirection(arrow)}
+>
+  {arrow}
 </span>
+
+<style>
+  /* inline-block so translate applies; only translate animates, 180ms ease-out. */
+  .link-arrow {
+    display: inline-block;
+    transition: translate 180ms ease-out;
+  }
+
+  /* No nudge with reduced motion. Hover only on devices that truly hover, so a tap never leaves it shifted. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(a:focus-visible) .link-arrow {
+      translate: var(--arrow-shift);
+    }
+
+    @media (hover: hover) {
+      :global(a:hover) .link-arrow {
+        translate: var(--arrow-shift);
+      }
+    }
+  }
+
+  [data-direction="right"] {
+    --arrow-shift: 4px 0;
+  }
+  [data-direction="out"] {
+    --arrow-shift: 3px -3px;
+  }
+  [data-direction="down"] {
+    --arrow-shift: 0 4px;
+  }
+  [data-direction="left"] {
+    --arrow-shift: -4px 0;
+  }
+</style>
