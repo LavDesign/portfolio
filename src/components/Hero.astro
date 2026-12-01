@@ -73,17 +73,13 @@ import SiteHeader from "./SiteHeader.astro";
             {hero.ctaSecondary.label}
           </Button>
         </div>
-        <!-- scroll-hint.js glides to Ch.1 instead of jumping; the arrow dips 4px on hover and focus. -->
+        <!-- scroll-hint.js glides to Ch.1 instead of jumping; the arrow dips like every LinkArrow. -->
         <a
           href="#work"
-          class="group font-mono text-[13px] tracking-[0.08em] text-ink-muted uppercase hover:text-ink"
+          class="font-mono text-[13px] tracking-[0.08em] text-ink-muted uppercase hover:text-ink"
           data-scroll-hint
         >
-          {hero.scrollHint}
-          <LinkArrow
-            href="#work"
-            class="inline-block transition-[translate] duration-200 ease-out motion-safe:group-hover:translate-y-1 motion-safe:group-focus-visible:translate-y-1"
-          />
+          {hero.scrollHint} <LinkArrow href="#work" />
         </a>
       </div>
     </div>

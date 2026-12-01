@@ -10,6 +10,13 @@ export function linkArrow(href, { back = false } = {}) {
   return "→";
 }
 
+const DIRECTIONS = { "→": "right", "↗": "out", "↓": "down", "←": "left" };
+
+/** The way an arrow nudges on hover and focus (see LinkArrow.astro): one name per glyph. */
+export function arrowDirection(arrow) {
+  return DIRECTIONS[arrow];
+}
+
 /** True for links that leave the site (another origin or mailto:). */
 export function isExternal(href) {
   return opensInNewTab(href) || href.startsWith("mailto:");

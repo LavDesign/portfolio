@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { isExternal, linkArrow, opensInNewTab } from "./link-arrow.js";
+import {
+  arrowDirection,
+  isExternal,
+  linkArrow,
+  opensInNewTab,
+} from "./link-arrow.js";
 
 describe("link arrow", () => {
   it("points down for an anchor on the same page", () => {
@@ -32,5 +37,12 @@ describe("link arrow", () => {
 
   it("points left when going back to a list", () => {
     expect(linkArrow("/work", { back: true })).toBe("←");
+  });
+
+  it("names the direction each arrow nudges", () => {
+    expect(arrowDirection("→")).toBe("right");
+    expect(arrowDirection("↗")).toBe("out");
+    expect(arrowDirection("↓")).toBe("down");
+    expect(arrowDirection("←")).toBe("left");
   });
 });
