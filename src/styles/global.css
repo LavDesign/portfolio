@@ -19,6 +19,13 @@
   --radius-md: 12px;
   --radius-lg: 24px;
 
+  /* Brand curves. ease-brand: entrances and micro-interactions (fast start, long soft landing).
+     ease-brand-in: exits. ease-brand-inout: long, even motion. menu.js and rail-status.js
+     read them through easing.js. */
+  --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-brand-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-brand-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
   --font-sans:
     "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -45,6 +52,23 @@
     outline-offset: 2px;
   }
 
+  /* Brand selection: #121212 on #DD4B39 (4.6:1). */
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+
+  /* Headings balance their lines; paragraphs avoid a lone last word. Utilities still override. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   /* Tailwind v4 preflight resets buttons to cursor: default. */
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
@@ -53,7 +77,7 @@
 }
 
 /*
-  Cross-document view transitions: page-to-page navigation crossfades (250ms ease-out), so a
+  Cross-document view transitions: page-to-page navigation crossfades (250ms, brand curve), so a
   link clicked in the open menu fades the menu straight into the next page. Browsers without
   support navigate normally; with reduced motion there is no transition.
 */
@@ -65,6 +89,6 @@
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 250ms;
-    animation-timing-function: ease-out;
+    animation-timing-function: var(--ease-brand);
   }
 }

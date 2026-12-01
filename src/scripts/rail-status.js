@@ -1,4 +1,7 @@
-const ROLL = { duration: 200, easing: "ease-out" };
+import { cssEasing } from "./easing.js";
+
+// The incoming digit enters on the brand curve; the outgoing one leaves on its exit curve.
+const ROLL_MS = 200;
 
 // The rail text is vertical-rl rotated 180°, so it reads bottom to top and the glyphs' "up"
 // points to the screen's left. In the element's own (pre-rotation) axes that is +X, so the
@@ -69,10 +72,17 @@ export function createRailStatus(el, total) {
     slot.append(incoming);
 
     outgoing
-      .animate(EXIT, { ...ROLL, fill: "forwards" })
+      .animate(EXIT, {
+        duration: ROLL_MS,
+        easing: cssEasing("--ease-brand-in"),
+        fill: "forwards",
+      })
       .finished.then(() => outgoing.remove())
       .catch(() => {});
-    incoming.animate(ENTER, ROLL);
+    incoming.animate(ENTER, {
+      duration: ROLL_MS,
+      easing: cssEasing("--ease-brand"),
+    });
   };
 
   return {
