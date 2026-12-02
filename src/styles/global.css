@@ -92,3 +92,34 @@
     animation-timing-function: var(--ease-brand);
   }
 }
+
+/*
+  Case study scroll reveal (case-reveal.js): 800ms on the brand curve, transform and opacity
+  only. The hidden state needs html.reveal-ready, added by the script, so content is visible
+  without JS; with reduced motion the script never adds it.
+*/
+.reveal-ready [data-reveal]:not([data-revealed]) [data-reveal-item],
+.reveal-ready [data-reveal][data-reveal-item]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal-ready [data-reveal-item] {
+  transition:
+    opacity 800ms var(--ease-brand),
+    transform 800ms var(--ease-brand);
+  transition-delay: calc(var(--reveal-step, 0) * 80ms);
+}
+
+/* Revealed by keyboard focus: no transition and no delay. */
+.reveal-ready [data-reveal-instant] [data-reveal-item],
+.reveal-ready [data-reveal-instant][data-reveal-item] {
+  transition: none;
+}
+
+@media print {
+  .reveal-ready [data-reveal-item] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

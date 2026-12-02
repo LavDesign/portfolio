@@ -1,19 +1,25 @@
 ---
-// `wide` drops the 68ch measure for grids such as About's columns.
+// `wide` drops the 68ch measure for grids such as About's columns. The data-reveal attributes
+// only act on case pages, where case-reveal.js runs.
 const { number, title, wide = false } = Astro.props;
 ---
 
-<section class="mt-16 border-t border-line pt-10">
+<section class="mt-16 border-t border-line pt-10" data-reveal>
   <p
     aria-hidden="true"
+    data-reveal-head
     class="font-mono text-[13px] tracking-[0.08em] text-brand"
   >
     {number} —
   </p>
-  <h2 class="mt-4 text-[40px] leading-[1.1] font-bold tracking-[-0.03em]">
+  <h2
+    data-reveal-head
+    class="mt-4 text-[40px] leading-[1.1] font-bold tracking-[-0.03em]"
+  >
     {title}
   </h2>
   <div
+    data-reveal-body
     class:list={[
       "mt-6 space-y-4 text-[17px] leading-[27px]",
       !wide && "max-w-[68ch]",

@@ -11,7 +11,7 @@ const boards = [...items];
 
 <div class:list={["flex flex-col gap-12", className]}>
   {boards.map(({ caption, image }) => (
-    <figure>
+    <figure data-reveal>
       <div class="overflow-hidden rounded-[24px_4px] border border-line bg-surface">
         {image ? (
           <img
