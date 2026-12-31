@@ -27,9 +27,11 @@ const columnWidth = screens
 const columnHeight = screens ? 10 / 16 - PADDING : 10 / 16;
 
 // `--capture-shift` is the CSS hover scroll's distance; chapters.js measures its own in px.
+// The way down follows that distance at a constant speed (initCaptureHover in captures.js);
+// the way back up is always a quick 700ms.
 const hoverClass =
   hoverScroll &&
-  "transition-[translate] duration-4000 ease-brand-inout motion-safe:group-hover:translate-y-(--capture-shift) motion-safe:group-focus-visible:translate-y-(--capture-shift)";
+  "translate-y-(--capture-rest,0px) transition-[translate] duration-700 ease-brand motion-safe:group-hover:translate-y-(--capture-shift) motion-safe:group-hover:duration-(--capture-duration,4s) motion-safe:group-hover:ease-brand-inout motion-safe:group-focus-visible:translate-y-(--capture-shift) motion-safe:group-focus-visible:duration-(--capture-duration,4s) motion-safe:group-focus-visible:ease-brand-inout";
 ---
 
 <div
@@ -52,6 +54,7 @@ const hoverClass =
             loading="lazy"
             decoding="async"
             data-capture
+            data-capture-hover={hoverScroll ? "" : undefined}
             style={`--capture-shift: ${captureShift(screen, columnWidth, columnHeight).toFixed(3)}%`}
             class:list={[
               "absolute inset-x-0 top-0 h-auto w-full max-w-none",
@@ -72,6 +75,7 @@ const hoverClass =
       loading="lazy"
       decoding="async"
       data-capture
+      data-capture-hover={hoverScroll ? "" : undefined}
       style={`--capture-shift: ${captureShift(image, columnWidth, columnHeight).toFixed(3)}%`}
       class:list={[
         "absolute inset-x-0 top-0 h-auto w-full max-w-none",
