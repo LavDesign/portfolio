@@ -1,0 +1,198 @@
+---
+headline: "Direct bookings for a rainforest bungalow, kept in sync with Airbnb."
+role: "UX and visual design · Front-end development · Direct booking system"
+year: "2026"
+links:
+  - label: Live site
+    href: https://orangehouseuvita.com
+  - label: Code on request
+    href: /contact?type=hire
+credits: "Photography and video: Fernando Gazel. Base map: MapSVG (CC0)."
+---
+
+import CaseSection from "../../components/CaseSection.astro";
+import LinkArrow from "../../components/LinkArrow.astro";
+
+<CaseSection number="01" title="The problem">
+
+Orange House is a rainforest bungalow for two in Uvita, Costa Rica. The hosts have welcomed guests since 2011, and on Airbnb it is a Superhost listing rated 4.92 across more than 340 reviews.
+
+Most bookings came through Airbnb, with its commission and very little of the place’s own identity. The existing website was an old static page: photos, but no calendar and no prices.
+
+The client wanted guests to book directly on their own site, without breaking the Airbnb calendar that most reservations still depend on. International guests also needed the site in English, Spanish and German.
+
+The constraints were real:
+
+  <ul class="list-disc space-y-2 pl-6 marker:text-ink-subtle">
+    <li>A very small budget.</li>
+    <li>Shared hosting: PHP only, no Node on the server, and by launch, FTP access only.</li>
+    <li>The client translated the German himself, across several rounds of changes.</li>
+    <li>Real content only: the Airbnb texts rewritten in the site’s own voice, so Google wouldn’t read them as duplicate content, and real reviews only.</li>
+  </ul>
+</CaseSection>
+
+<CaseSection number="02" title="My role">
+
+I led the project end to end, from the first wireframe to the launch on the client’s server:
+
+<ul class="list-disc space-y-2 pl-6 marker:text-ink-subtle">
+  <li>
+    <strong>Strategy and UX:</strong> site structure, the booking flow, and
+    where each piece of content lives.
+  </li>
+  <li>
+    <strong>UI design in Figma:</strong> wireframes, the full interface, a
+    design system (jungle, orange and paper tokens), two HTML emails, a 404 page
+    and print pieces.
+  </li>
+  <li>
+    <strong>Identity:</strong> I redrew the existing logo and set the typography
+    and colour palette.
+  </li>
+  <li>
+    <strong>Technical decisions, code review, QA and launch.</strong>
+  </li>
+</ul>
+
+An AI coding agent wrote the implementation under my direction. The product, design and technical decisions, and the review of every change, were mine.
+
+**Professional photography and video by <a href="https://www.instagram.com/jungle_sea/" target="_blank" rel="noopener" class="underline decoration-brand underline-offset-4 hover:text-brand-hover">Fernando Gazel<span class="sr-only"> (opens in a new tab)</span> <LinkArrow href="https://www.instagram.com/jungle_sea/" /></a>, who also selected the final images.**
+
+</CaseSection>
+
+<CaseSection number="03" title="Process">
+
+Design came first, in Figma: wireframes, then the full interface and a design system, plus the emails, the 404 page and print pieces. The client approved the design before the pages were built, along with a motion map that defined where the site moves and why.
+
+Development ran in milestones (M0 to M7), with one branch and one pull request per change and CI on every pull request: about 39 pull requests in total.
+
+<ul class="list-disc space-y-4 pl-6 marker:text-ink-subtle">
+  <li>
+    <strong>Real material before decisions.</strong> A hibiscus mask for the
+    video looked good in theory; I dropped it as soon as I saw it with the real
+    footage.
+  </li>
+  <li>
+    <strong>Three languages, checked by CI.</strong> If a translation key is
+    missing or empty, the build fails.
+  </li>
+  <li>
+    <strong>A CMS for the client.</strong> Pages CMS lets the client edit rates
+    and reviews without touching code.
+  </li>
+  <li>
+    <strong>A safe launch.</strong> I rehearsed the Hostinger setup locally with
+    Apache and PHP, and a script audits the production build and stops it if it
+    finds a secret or a file that shouldn’t ship.
+  </li>
+</ul>
+
+The client reviewed the site the way a guest would, and that led to three real iterations:
+
+  <ul class="list-disc space-y-4 pl-6 marker:text-ink-subtle">
+    <li>The video first followed the scroll. The client didn’t want that, so now it opens on its own half a second after the section comes into view.</li>
+    <li>The client noticed the calendar blocked a day before each booking. The cause: the 2-night minimum marked as “booked” any day that couldn’t work as an arrival. It now matches Airbnb’s guest view, where the first day of a booking shows as free and works as a check-out.</li>
+    <li>The Reviews link from other pages landed short on desktop, because smooth scrolling measured the old page height. Fixed.</li>
+  </ul>
+</CaseSection>
+
+<CaseSection number="04" title="Key decisions">
+  <ol class="list-decimal space-y-6 pl-6 marker:font-mono marker:text-ink-subtle">
+<li class="space-y-2">
+
+**Booking by request, not online payment.**
+
+Guests choose dates, see the exact price (seasons, long-stay discount and VAT) and send a request. The hosts confirm and take payment as they always have. The server recalculates the price with the same rules as the browser, in whole cents, so the email always matches the screen. Two HTML emails, designed in Figma, go out: one to the hosts, where replying goes straight to the guest, and a copy to the guest in their language, with SPF, DKIM and DMARC passing.
+
+_Trade-off:_ it isn’t instant booking. In exchange, there’s no payment gateway to maintain and no risk of double-booking. Online payment stays as a future feature.
+
+</li>
+<li class="space-y-2">
+
+**The Airbnb calendar, read on the server.**
+
+Availability comes from the Airbnb calendar through iCal, read by PHP with a 15-minute cache. If Airbnb doesn’t respond, the site uses the last copy. The private Airbnb link never reaches the repository or the browser.
+
+_Trade-off:_ a new Airbnb booking can take up to 15 minutes to show. In exchange, the calendar link stays private and the site doesn’t depend on Airbnb being up.
+
+</li>
+<li class="space-y-2">
+
+**The video as its own moment, not a hero background.**
+
+The home page opens with photos, which load instantly. Right after, the line “A little tropical hideaway” opens like a video thumbnail and grows to full screen. The video loads only when that section arrives, uses a vertical cut from the 4K footage on phones, and has a pause button. I ruled out a “watch video” button, because most people never click it, and pinning the scroll, because that takes control away from the visitor.
+
+_Trade-off:_ the video isn’t the first thing people see. In exchange, the first screen loads fast and the video gets its own entrance.
+
+</li>
+<li class="space-y-2">
+
+**Motion with a purpose.**
+
+A motion map, approved before building, set where the site moves: the logo assembles as you scroll, the property slides sideways, and the 4.92 rating counts up. Everything respects reduced-motion settings. After an early freeze on iPhone, the heavy animations now play when triggered instead of following the scroll frame by frame.
+
+_Trade-off:_ less frame-by-frame control. In exchange, motion stays smooth on phones.
+
+</li>
+<li class="space-y-2">
+
+**No iframes, no tracking.**
+
+Instead of embedding Google Maps, the <a href="https://orangehouseuvita.com/getting-here" target="_blank" rel="noopener" class="underline decoration-brand underline-offset-4 hover:text-brand-hover">Getting here page<span class="sr-only"> (opens in a new tab)</span> <LinkArrow href="https://orangehouseuvita.com/getting-here" /></a> uses a custom SVG map with the real routes. Fonts are self-hosted, there are no third-party cookies, and no guest data is stored.
+
+_Trade-off:_ a hand-built map takes more work than an embed. In exchange, guests get privacy by default (important for European travellers under GDPR) and a map that matches the site.
+
+</li>
+  </ol>
+</CaseSection>
+
+<CaseSection number="05" title="Honest result">
+
+The site is live on the client’s own domain, and booking requests work end to end, from the calendar to both emails.
+
+<ul class="list-disc space-y-2 pl-6 marker:text-ink-subtle">
+  <li>15 pages in English, Spanish and German.</li>
+  <li>34 photos in the gallery, plus the video.</li>
+  <li>
+    193 automated tests covering pricing, the content validators, the URLs in
+    each language and the booking endpoint, with CI green.
+  </li>
+  <li>
+    Lighthouse in production (median of 3 runs, Lighthouse 13.6; performance /
+    accessibility / best practices / SEO): mobile 100 / 97 / 100 / 100 with LCP
+    1.1 s, desktop 99 / 97 / 100 / 100 with LCP 0.6 s, and CLS 0 on both.
+  </li>
+</ul>
+
+The client’s reaction to the photos, the video and the first test request was very positive. Most bookings still come through Airbnb, now with a calendar that stays in sync with the site.
+
+</CaseSection>
+
+<CaseSection number="06" title="What’s pending">
+  <ul class="list-disc space-y-2 pl-6 marker:text-ink-subtle">
+    <li>Online payment for bookings, as a future feature.</li>
+    <li>A testimonial from the client.</li>
+  </ul>
+</CaseSection>
+
+<CaseSection number="07" title="What I learned">
+  <ul class="list-disc space-y-4 pl-6 marker:text-ink-subtle">
+    <li>
+      A proposal should price photography and video separately and define the
+      rounds of changes up front.
+    </li>
+    <li>
+      Before setting up email, confirm the domain’s real email provider and test
+      the SMTP login. Here it turned out to be a different provider, and I found
+      out at launch.
+    </li>
+    <li>
+      The client sees the product the way a guest does, so I compare every
+      detail against what they already know: here, Airbnb.
+    </li>
+    <li>
+      AI multiplies execution. The product and design decisions, and the review,
+      stay with the designer.
+    </li>
+  </ul>
+</CaseSection>

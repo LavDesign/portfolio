@@ -16,7 +16,7 @@ Portfolio of Luis Aguilar Vargas (LAV Design), Digital Experience Builder.
 
 LAV Design is the name I work under; LAV stands for my initials. I design digital experiences and build them: UX, frontend and CMS work.
 
-This site presents selected work as four case studies (Costa Ballena Experience Builder, Vetegram, Global Cigar Express and Pacific EcoSolutions), plus an About page and a contact form. It is a static Astro site, in English, with a dark, brutalist-minimal design where typography is the structure and a single brand accent (`#DD4B39`) does the rest.
+This site presents selected work as five case studies (Orange House Uvita, Costa Ballena Experience Builder, Vetegram, Global Cigar Express and Pacific EcoSolutions), plus an About page and a contact form. It is a static Astro site, in English, with a dark, brutalist-minimal design where typography is the structure and a single brand accent (`#DD4B39`) does the rest.
 
 ## Features
 
@@ -71,7 +71,7 @@ Lighthouse 12.8.2 on the live site (https://lavdesign.vercel.app), median of 3 r
 | `/contact`       | 100 / 100 / 100 / 100 — LCP 1.40 s | 100 / 100 / 100 / 100 — LCP 0.31 s |
 
 - **axe-core 4.14** (WCAG 2.0/2.1/2.2 A + AA, the same 5 pages at 375 and 1280 px): 0 violations.
-- **117 tests** with Vitest and jsdom for the menu, chapter indicator, contact form, success dialog, content data and case study structure.
+- **144 tests** with Vitest and jsdom for the menu, chapter indicator, contact form, success dialog, content data and case study structure.
 - **CI** on every pull request and every push to `main`: format check, lint, `astro check`, tests and build ([`ci.yml`](.github/workflows/ci.yml)).
 - **Protected `main`:** changes land only through a pull request with a passing CI check; force pushes and deletion are blocked.
 
@@ -136,6 +136,7 @@ Work was split into milestones, one branch and one pull request each, with a des
 - [Geist and Geist Mono](https://vercel.com/font) via [Fontsource](https://fontsource.org) (SIL Open Font License 1.1).
 - [GSAP](https://gsap.com) for the intro, chapter and dialog motion (GSAP Standard License).
 - [Lenis](https://lenis.darkroom.engineering) for smooth scrolling (MIT License).
+- **Orange House photography and video:** Fernando Gazel. Base map: MapSVG (CC0).
 - **Costa Ballena photography:** Luis Aguilar Vargas and Unsplash contributors.
 - [Formspree](https://formspree.io) for form submissions.
 - Project names, logos and screenshots in the case studies belong to their respective owners.

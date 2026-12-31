@@ -7,6 +7,8 @@ import { z } from "astro/zod";
 const work = defineCollection({
   loader: glob({ pattern: "*.mdx", base: "./src/content/work" }),
   schema: z.object({
+    // Optional; the case's one-line lead, shown under the project name.
+    headline: z.string().default(""),
     // Leave empty until approved; the page shows "—".
     role: z.string().default(""),
     year: z.string().default(""),
