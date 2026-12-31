@@ -14,6 +14,19 @@ import costaBallenaHome320 from "../assets/captures/costa-ballena-home-full-320.
 import costaBallenaHome460 from "../assets/captures/costa-ballena-home-full-460.webp";
 import globalCigarExpress1440 from "../assets/captures/global-cigar-express-full-1440.webp";
 import globalCigarExpress960 from "../assets/captures/global-cigar-express-full-960.webp";
+import orangeHouseHome1440 from "../assets/captures/orange-house-home-full-1440.webp";
+import orangeHouseHome960 from "../assets/captures/orange-house-home-full-960.webp";
+import orangeHouseVideoReveal2160 from "../assets/captures/orange-house-case-01-video-reveal-full-2160.webp";
+import orangeHouseVideoReveal1440 from "../assets/captures/orange-house-case-01-video-reveal-full-1440.webp";
+import orangeHouseVideoReveal960 from "../assets/captures/orange-house-case-01-video-reveal-full-960.webp";
+import orangeHouseBook1440 from "../assets/captures/orange-house-case-02-book-full-1440.webp";
+import orangeHouseBook960 from "../assets/captures/orange-house-case-02-book-full-960.webp";
+import orangeHouseMap1428 from "../assets/captures/orange-house-case-03-map-full-1428.webp";
+import orangeHouseMap960 from "../assets/captures/orange-house-case-03-map-full-960.webp";
+import orangeHouseEmails1344 from "../assets/captures/orange-house-case-04-emails-full-1344.webp";
+import orangeHouseEmails960 from "../assets/captures/orange-house-case-04-emails-full-960.webp";
+import orangeHouseMobile1440 from "../assets/captures/orange-house-case-05-mobile-full-1440.webp";
+import orangeHouseMobile960 from "../assets/captures/orange-house-case-05-mobile-full-960.webp";
 import pacificEcosolutions1440 from "../assets/captures/pacific-ecosolutions-full-1440.webp";
 import pacificEcosolutions960 from "../assets/captures/pacific-ecosolutions-full-960.webp";
 import vetegram1440 from "../assets/captures/vetegram-full-1440.webp";
@@ -36,6 +49,75 @@ export const PROJECT_STATUSES = [
 // - `gallery` (optional): boards for the case page, each with its caption. An entry with
 //   `image: null` is a board still missing; the page shows it as a visible TODO.
 export const projects = [
+  {
+    slug: "orange-house-uvita",
+    name: "Orange House Uvita",
+    status: "live",
+    statusLabel: "Live site",
+    description:
+      "A trilingual site for a rainforest bungalow in Uvita, with direct booking requests synced to Airbnb.",
+    tags: ["UX/UI design", "Astro", "Booking system", "3 languages"],
+    caseUrl: "/work/orange-house-uvita",
+    // A very long page, so the Home pause is longer than the default (1 screen).
+    pauseScreens: 1.5,
+    image: {
+      src: { 1440: orangeHouseHome1440, 960: orangeHouseHome960 },
+      width: 1440,
+      height: 10483,
+      alt: "Orange House Uvita home page, full-page screenshot: sunset pool photo, bungalow gallery, reviews and location",
+    },
+    gallery: [
+      {
+        caption: "01 — The video opening, in three steps",
+        image: {
+          src: {
+            2160: orangeHouseVideoReveal2160,
+            1440: orangeHouseVideoReveal1440,
+            960: orangeHouseVideoReveal960,
+          },
+          width: 2160,
+          height: 477,
+          alt: "Video opening in three frames: the line “A little tropical hideaway” on dark green, the video appearing as a thumbnail between the words, and the pool video filling the screen",
+        },
+      },
+      {
+        caption: "02 — Booking page: dates, price and request",
+        image: {
+          src: { 1440: orangeHouseBook1440, 960: orangeHouseBook960 },
+          width: 1440,
+          height: 1473,
+          alt: "Check availability page, desktop: a March 2027 calendar with 7 nights selected, the price breakdown with a $959.17 total, and the request form",
+        },
+      },
+      {
+        caption: "03 — Getting here: custom SVG map",
+        image: {
+          src: { 1428: orangeHouseMap1428, 960: orangeHouseMap960 },
+          width: 1428,
+          height: 1548,
+          alt: "Custom dark map of Costa Rica’s Pacific coast with the coastal route highlighted in orange, from San José through Jacó and Quepos to Orange House in Uvita",
+        },
+      },
+      {
+        caption: "04 — Booking emails: guest and hosts",
+        image: {
+          src: { 1344: orangeHouseEmails1344, 960: orangeHouseEmails960 },
+          width: 1344,
+          height: 1345,
+          alt: "Two booking emails side by side: the guest’s copy, “Your request is on its way”, and the hosts’ notification of a new request, both with dates and the same $959.17 total",
+        },
+      },
+      {
+        caption: "05 — Mobile: Home, Book and Getting here",
+        image: {
+          src: { 1440: orangeHouseMobile1440, 960: orangeHouseMobile960 },
+          width: 1440,
+          height: 994,
+          alt: "Three mobile screens side by side: the home page with the pool at sunset, the booking calendar, and the Getting to Uvita page with its route map",
+        },
+      },
+    ],
+  },
   {
     slug: "costa-ballena-experience-builder",
     name: "Costa Ballena Experience Builder",
